@@ -5,7 +5,7 @@ export const LINKS = {
   resume: '/resume.pdf',
 };
 
-export type ArtKey = 'teammates' | 'clarity' | 'dialpad' | 'roofing' | 'hirrd';
+export type ArtKey = 'teammates' | 'speakwise' | 'clarity' | 'dialpad' | 'roofing' | 'hirrd';
 
 export type Project = {
   id: string;
@@ -30,19 +30,43 @@ export const PROJECTS: Project[] = [
     year: 2026,
     art: 'teammates',
     summary:
-      'AI agents with their own computers. Each teammate has a persistent Linux workspace and tools to run commands, edit files and interact with apps. I built the agent workflows, durable background execution, teammate handoffs and live desktop view.',
+      'AI agents with their own computers. Each teammate has a persistent Linux workspace and tools to run commands, edit files, search the web and interact with apps. I built the agent workflows, durable background execution, teammate handoffs and live desktop view.',
     built: [
       'A persistent Daytona sandbox per teammate (shell, files and a graphical desktop) that it controls with mouse and keyboard tools.',
       'Durable agent turns on Trigger.dev, so long desktop tasks run outside the lifetime of a web request.',
       'Group chats with handoffs: pick who answers, and let a bot pass the work to the teammate whose job it is.',
       'A live desktop panel that streams the bot’s screen over noVNC, plus Clerk auth and Neon Postgres with server-side ownership checks.',
+      'Web search with linked sources, and usage limits that are checked before a message spends any AI credit.',
     ],
     stack: ['Next.js', 'TypeScript', 'Trigger.dev', 'Daytona', 'AI SDK', 'Neon', 'Clerk', 'Drizzle'],
     links: [
-      { label: 'Live app', href: 'https://ai-teammates-production-fd15.up.railway.app/' },
+      { label: 'Live app', href: 'https://ai-teammates-pi.vercel.app/' },
+      { label: 'Landing page', href: 'https://ai-teammates-landing.vercel.app/' },
       { label: 'Code', href: 'https://github.com/muhammadusman586/ai-teammates' },
     ],
     say: 'bots with their own computers 🤖',
+  },
+  {
+    id: 'speakwise',
+    title: 'Speakwise',
+    kind: 'Voice AI',
+    where: 'Personal',
+    year: 2026,
+    art: 'speakwise',
+    summary:
+      'An AI voice coach for the conversations that get you hired. It plays the interviewer, client or examiner on a live call, then scores how you spoke and shows you what to fix. I built the voice agent, the API and the web app.',
+    built: [
+      'A real-time voice agent on LiveKit that stays in character, asks follow-ups and adapts to the learner’s English level.',
+      'Call reports: pace, filler words and pauses measured from the transcript, with grammar fixes and rewritten answers added by an LLM in the background.',
+      'Call replay with markers on fillers and weak answers, and a notebook that collects repeated mistakes across calls.',
+      'A code mentor that runs a spoken coding interview while you write code in the browser.',
+    ],
+    stack: ['Next.js', 'TypeScript', 'LiveKit Agents', 'Express', 'PostgreSQL', 'Drizzle', 'Clerk'],
+    links: [
+      { label: 'Live app', href: 'https://speakwise-web-five.vercel.app/' },
+      { label: 'Code', href: 'https://github.com/muhammadusman586/speakwise' },
+    ],
+    say: 'um, like, zero filler words 🎙️',
   },
   {
     id: 'clarityhero',

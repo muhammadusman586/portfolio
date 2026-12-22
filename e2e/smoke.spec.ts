@@ -17,8 +17,13 @@ test('home renders every stop with no errors or sideways scroll', async ({ page 
   await page.goto('/');
   await expect(page).toHaveTitle('Muhammad Usman — Software & AI Engineer');
   await expect(page.getByRole('heading', { level: 1, name: 'Muhammad Usman' })).toBeVisible();
-  for (const name of ['AI Teammates', 'ClarityHero', 'Dialpad → Quickbase', 'Roofing ops platform', 'Hirrd', 'BS Computer Science, FAST NUCES'])
+  for (const name of ['AI Teammates', 'Speakwise', 'ClarityHero', 'Dialpad → Quickbase', 'Roofing ops platform', 'Hirrd', 'BS Computer Science, FAST NUCES'])
     await expect(page.getByRole('heading', { level: 3, name })).toBeAttached();
+  for (const name of ['AI Teammates', 'Speakwise', 'Hirrd']) {
+    const shot = page.getByRole('img', { name: `Screenshot of ${name}` });
+    await shot.scrollIntoViewIfNeeded();
+    await expect.poll(() => shot.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBe(1280);
+  }
   await expect(page.getByText('No public pushes lately')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
   expect(errors).toEqual([]);
