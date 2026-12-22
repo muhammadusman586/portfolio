@@ -85,7 +85,7 @@ const projectStop = (p: Project, onOpen: (p: Project) => void): Stop => ({
       <h3>{p.title}</h3>
       <p>{p.summary}</p>
       <button type="button" className="proj" onClick={() => onOpen(p)}>
-        <Art art={p.art} label={`Illustration of ${p.title}`} />
+        <Art art={p.art} title={p.title} />
         <span className="meta cta">
           <span>Read case study</span>
           <span aria-hidden="true">↗</span>

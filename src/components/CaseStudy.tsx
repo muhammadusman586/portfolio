@@ -16,7 +16,7 @@ export default function CaseStudy({ project, onClose }: { project: Project | nul
           <button type="button" className="x" aria-label="Close" onClick={() => ref.current?.close()}>
             ×
           </button>
-          <Art art={project.art} label={`Illustration of ${project.title}`} />
+          <Art art={project.art} title={project.title} />
           <div className="case-body">
             <p className="meta muted">
               {project.kind} · {project.where} · {project.year}

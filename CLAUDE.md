@@ -28,8 +28,8 @@ React 19 + TypeScript 6 + Vite 8, one page (`src/App.tsx`). Styling is plain CSS
   Each has its own walker Buddy (`walker-exp`, `walker-proj`): an
   IntersectionObserver on the middle band of the screen moves it to the current
   stop and says that stop's `say`.
-- `components/Art.tsx`: one SVG illustration per project (`art` key); uses classes
-  so it follows light/dark.
+- `components/Art.tsx`: one picture per project (`art` key): a 1280×800 screenshot from
+  `public/images/`, or for client work an SVG whose classes follow light/dark.
 - `components/CaseStudy.tsx`: native `<dialog>` case study (summary, what I built,
   stack, links). Opened from timeline cards and from bio links.
 - `components/Presence.tsx`: open-to-work line, Lahore time, last GitHub push.
