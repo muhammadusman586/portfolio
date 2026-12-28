@@ -1,0 +1,2 @@
+Brand artwork from SVG Logos (https://github.com/gilbarbara/logos) and Simple Icons (https://github.com/simple-icons/simple-icons), distributed via Iconify under CC0 1.0. Trademarks belong to their respective owners.
+Custom symbols for Zustand, CDK, retrieval, guardrails, automation and languages.

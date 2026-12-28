@@ -4,6 +4,7 @@ import Presence from './components/Presence';
 import { Landscape } from './components/Landscape';
 import SpringyName from './components/SpringyName';
 import Art from './components/Art';
+import { Skills } from './components/Skills';
 import { About, Experience } from './components/Timeline';
 import { useLivingPage } from './living';
 import { LINKS, PROJECTS } from './data';
@@ -74,7 +75,7 @@ function Projects() {
             </div>
           </div>
           <nav aria-label={`${project.title} navigation`} className="pager meta">
-            <a href={index ? '#' + PROJECTS[index - 1].id : '#top'}>↑ {index ? 'Previous' : 'Home'}</a>
+            <a href={index ? '#' + PROJECTS[index - 1].id : '#skills'}>↑ {index ? 'Previous' : 'Skills'}</a>
             <a href={PROJECTS[index+1] ? '#' + PROJECTS[index+1].id : '#about'}>{PROJECTS[index+1] ? 'Next project' : 'About me'} ↓</a>
           </nav>
         </article>
@@ -92,6 +93,7 @@ export default function App() {
       <ForestSound />
       <header className="scene hero">
         <nav aria-label="Main">
+          <a href="#skills">Skills</a>
           <a href="#projects">Projects</a>
           <a href="#about">About</a>
           <a href="#experience">Experience</a>
@@ -103,8 +105,9 @@ export default function App() {
           <p>Software &amp; AI Engineer <span>·</span> Lahore, PK</p>
           <SocialLinks />
         </div>
-        <a className="explore meta" href="#projects">Explore projects · Follow the trail <span>↓</span></a>
+        <a className="explore meta" href="#skills">Explore skills · Follow the trail <span>↓</span></a>
       </header>
+      <Skills />
       <Projects />
       <About />
       <Experience />
