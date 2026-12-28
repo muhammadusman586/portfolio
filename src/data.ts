@@ -14,11 +14,11 @@ export type Project = {
   where: string;
   year: number;
   art: ArtKey;
+  caption: string;
   summary: string;
   built: string[];
   stack: string[];
   links: { label: string; href: string }[];
-  say: string;
 };
 
 export const PROJECTS: Project[] = [
@@ -29,6 +29,7 @@ export const PROJECTS: Project[] = [
     where: 'Personal',
     year: 2026,
     art: 'teammates',
+    caption: 'Each agent has its own Linux desktop. Watch it work, edit files and hand tasks to another agent.',
     summary:
       'AI agents with their own computers. Each teammate has a persistent Linux workspace and tools to run commands, edit files, search the web and interact with apps. I built the agent workflows, durable background execution, teammate handoffs and live desktop view.',
     built: [
@@ -41,10 +42,8 @@ export const PROJECTS: Project[] = [
     stack: ['Next.js', 'TypeScript', 'Trigger.dev', 'Daytona', 'AI SDK', 'Neon', 'Clerk', 'Drizzle'],
     links: [
       { label: 'Live app', href: 'https://ai-teammates-pi.vercel.app/' },
-      { label: 'Landing page', href: 'https://ai-teammates-landing.vercel.app/' },
-      { label: 'Code', href: 'https://github.com/muhammadusman586/ai-teammates' },
+      { label: 'GitHub', href: 'https://github.com/muhammadusman586/ai-teammates' },
     ],
-    say: 'bots with their own computers 🤖',
   },
   {
     id: 'speakwise',
@@ -53,6 +52,7 @@ export const PROJECTS: Project[] = [
     where: 'Personal',
     year: 2026,
     art: 'speakwise',
+    caption: 'Practice an interview out loud, then replay the pauses and filler words to hear where you can improve.',
     summary:
       'An AI voice coach for the conversations that get you hired. It plays the interviewer, client or examiner on a live call, then scores how you spoke and shows you what to fix. I built the voice agent, the API and the web app.',
     built: [
@@ -64,9 +64,8 @@ export const PROJECTS: Project[] = [
     stack: ['Next.js', 'TypeScript', 'LiveKit Agents', 'Express', 'PostgreSQL', 'Drizzle', 'Clerk'],
     links: [
       { label: 'Live app', href: 'https://speakwise-web-five.vercel.app/' },
-      { label: 'Code', href: 'https://github.com/muhammadusman586/speakwise' },
+      { label: 'GitHub', href: 'https://github.com/muhammadusman586/speakwise' },
     ],
-    say: 'um, like, zero filler words 🎙️',
   },
   {
     id: 'clarityhero',
@@ -75,6 +74,7 @@ export const PROJECTS: Project[] = [
     where: 'RipeSeed',
     year: 2026,
     art: 'clarity',
+    caption: 'A daily briefing that brings decisions and risks from email, chat, sales and accounting into one place.',
     summary:
       'A daily AI briefing for founders, bringing together information from email, chat, CRM and accounting tools through read-only connections. I built the multi-step LLM pipeline, Gmail and Outlook integrations, and delivery across the web app, email and Slack.',
     built: [
@@ -84,7 +84,6 @@ export const PROJECTS: Project[] = [
     ],
     stack: ['Next.js', 'TypeScript', 'Node.js', 'PostgreSQL', 'Inngest', 'LLM APIs'],
     links: [],
-    say: 'this one reads your inbox for you!',
   },
   {
     id: 'dialpad-quickbase',
@@ -93,6 +92,7 @@ export const PROJECTS: Project[] = [
     where: 'RipeSeed',
     year: 2026,
     art: 'dialpad',
+    caption: 'Dialpad calls and contact updates flow into Quickbase automatically, saving the team from typing every entry.',
     summary:
       'The client’s team typed every call into Quickbase by hand. Now call and contact activity from Dialpad lands there automatically.',
     built: [
@@ -102,7 +102,6 @@ export const PROJECTS: Project[] = [
     ],
     stack: ['TypeScript', 'Node.js', 'Webhooks', 'REST APIs'],
     links: [],
-    say: 'webhooks that never drop a call',
   },
   {
     id: 'roofing-platform',
@@ -111,6 +110,7 @@ export const PROJECTS: Project[] = [
     where: 'RipeSeed',
     year: 2026,
     art: 'roofing',
+    caption: 'A roofing team can capture leads, filter its pipeline and track each lead’s status.',
     summary: 'An operations platform for a roofing business. I own the Next.js frontend on top of the REST API.',
     built: [
       'Lead management end to end: capture, filterable listing, detail view and status updates.',
@@ -118,7 +118,6 @@ export const PROJECTS: Project[] = [
     ],
     stack: ['Next.js', 'TypeScript', 'REST APIs'],
     links: [],
-    say: 'leads, but for roofs 🏠',
   },
   {
     id: 'hirrd',
@@ -127,6 +126,7 @@ export const PROJECTS: Project[] = [
     where: 'Personal',
     year: 2025,
     art: 'hirrd',
+    caption: 'Recruiters post openings. Candidates search by role, company or location and save jobs for later.',
     summary:
       'A full-stack job portal with separate candidate and recruiter roles: onboarding, posting jobs, applying and saving jobs.',
     built: [
@@ -136,10 +136,9 @@ export const PROJECTS: Project[] = [
     ],
     stack: ['React', 'Tailwind CSS', 'shadcn/ui', 'Supabase', 'Clerk'],
     links: [
-      { label: 'Live site', href: 'https://hirrd-lyart.vercel.app/' },
-      { label: 'Code', href: 'https://github.com/muhammadusman586/jobportal' },
+      { label: 'Live app', href: 'https://hirrd-lyart.vercel.app/' },
+      { label: 'GitHub', href: 'https://github.com/muhammadusman586/jobportal' },
     ],
-    say: 'he built this one solo',
   },
 ];
 
@@ -152,7 +151,6 @@ export type Role = {
   logo: string;
   link?: string;
   bullets: string[];
-  say: string;
 };
 
 export const ROLES: Role[] = [
@@ -169,7 +167,6 @@ export const ROLES: Role[] = [
       'Develop multi-step LLM workflows with scheduled execution and durable retries, plus OAuth and webhook integrations.',
       'Scope features with clients, coordinate ownership and take releases to production.',
     ],
-    say: 'his current team!',
   },
   {
     id: 'sixlogics',
@@ -182,7 +179,6 @@ export const ROLES: Role[] = [
       'Started as an intern, moved to full-time on production web apps.',
       'PHP and Laravel on the backend, React on the frontend, REST API integrations.',
     ],
-    say: 'intern to engineer in months',
   },
   {
     id: 'fast',
@@ -192,6 +188,5 @@ export const ROLES: Role[] = [
     where: 'Lahore',
     logo: '/logos/fast.png',
     bullets: ['National University of Computer and Emerging Sciences.'],
-    say: 'where it all started',
   },
 ];
