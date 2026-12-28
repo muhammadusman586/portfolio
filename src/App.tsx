@@ -4,6 +4,7 @@ import Presence from './components/Presence';
 import { Landscape } from './components/Landscape';
 import SpringyName from './components/SpringyName';
 import Art from './components/Art';
+import { Skills } from './components/Skills';
 import { About, Experience } from './components/Timeline';
 import { useLivingPage } from './living';
 import { LINKS, PROJECTS } from './data';
@@ -94,6 +95,7 @@ export default function App() {
         <nav aria-label="Main">
           <a href="#projects">Projects</a>
           <a href="#about">About</a>
+          <a href="#skills">Skills</a>
           <a href="#experience">Experience</a>
           <a href="#contact">Contact</a>
         </nav>
@@ -107,6 +109,7 @@ export default function App() {
       </header>
       <Projects />
       <About />
+      <Skills />
       <Experience />
       <section className="scene outro" id="contact" data-lit={lit}>
         <button className="pager meta cabin-switch" aria-pressed={lit} onClick={() => setLit(!lit)}>

@@ -24,7 +24,7 @@ function createForest() {
   const wind = rustle(640, 0);
   const rain = rustle(6200, 0);
   let nextBird = 0, nextSpark = 0, foot = -1;
-  function update(progress: number, phase: number, pace: number, shower: number) {
+  function update(progress: number, phase: number, pace: number, shower: number, nearFire: boolean) {
     if (ctx.state !== 'running') return;
     const now = ctx.currentTime;
     wind.setTargetAtTime(.035 + .014 * Math.sin(now * .7), now, .15);
@@ -32,7 +32,7 @@ function createForest() {
     const step = Math.floor((phase + Math.PI / 2) / Math.PI);
     if (step !== foot && pace > .32) rustle(progress > 2.7 && progress < 5.5 ? 380 : 1200, .32 * pace, .18);
     foot = step;
-    if (progress > 8.5 && now > nextSpark) {
+    if (nearFire && now > nextSpark) {
       rustle(900 + Math.random() * 5000, .025 + Math.random() * .08, .045 + Math.random() * .12);
       nextSpark = now + Math.random() * .24;
     }

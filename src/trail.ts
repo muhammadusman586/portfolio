@@ -55,6 +55,7 @@ export function createTrail(canvas: HTMLCanvasElement) {
   const contact = canvas.closest("main")!.querySelector<HTMLElement>(".contact")!;
   let arrival=0, staticScene=false;
   const cabinScene=contact.parentElement!;
+  const end=Array.from(canvas.closest('main')!.querySelectorAll('.scene')).indexOf(cabinScene);
   let lastProgress=-1, last=0, pace=0, phase=0, time=0;
   resize();
   const observer=new ResizeObserver(resize);
@@ -219,7 +220,7 @@ export function createTrail(canvas: HTMLCanvasElement) {
     const reach=seated*34;
     const lift=(12+21*sprint)*pace;
     const breath=sin(t*2.2)*(1-pace);
-    const idle=stand*(1-pace)*(1-ease(progress-7.95));
+    const idle=stand*(1-pace)*(1-ease(progress-(end-1.05)));
     const gesture=(start:number,length:number)=> {
       const f=(t%15-start)/length;
       return ease(f*4)*ease((1-f)*4)*idle;
@@ -227,7 +228,7 @@ export function createTrail(canvas: HTMLCanvasElement) {
     const adjust=gesture(3,1.7), check=gesture(8,2), stretch=gesture(12,2);
     const inspect=progress<=PROJECTS.length+.3 ? idle*ease(1-abs(progress-Math.round(progress))*4) : 0;
     const screen=1-ease(progress/.11);
-    const lantern=progress>=3 && progress<=8 ? ease(1-abs(progress-Math.round(progress))*3) : 0;
+    const lantern=progress>=3 && progress<=end-1 ? ease(1-abs(progress-Math.round(progress))*3) : 0;
     const rim=progress<2?'#ffce86':progress<5.7?'#ffe4a2':'#bcbcf5';
     const pickup=ease((progress-.21)/.18);
     const bounce=pace*2.5*sin(phase*2-.7);
@@ -476,7 +477,6 @@ export function createTrail(canvas: HTMLCanvasElement) {
     const dt=min(.08,now-(time||now));
     time=now;
     const t=still?0:now;
-    const end=PROJECTS.length+3;
     const night=ease((progress-1)/6);
     const rain=ease((progress-2.55)/.8)*(1-ease((progress-4.5)/1.2));
     const atHome=progress>end-.12;
@@ -500,7 +500,7 @@ export function createTrail(canvas: HTMLCanvasElement) {
     const hero=heroOrigin()+stand*34+width*.04*ease(progress/3)-(34+cabinOffset*s*.62)*homeward;
     const walking=sin(PI*approach)**.5;
     const gait=phase+approach*cabinOffset/21;
-    soundscape(still,progress,gait,max(pace,walking),rain);
+    soundscape(still,progress,gait,max(pace,walking),rain,progress>end-.5);
     ctx.setTransform(scale,0,0,scale,0,0);
     ctx.clearRect(0,0,width,900);
     ctx.lineCap=ctx.lineJoin='round';
@@ -585,7 +585,7 @@ export function createTrail(canvas: HTMLCanvasElement) {
       station(x,i,t);
     }
     // A warm trail light appears beyond the bridge at night.
-    for (let i=7;i<=8;i++){
+    for (let i=PROJECTS.length+1;i<end;i++){
       const pole=(i-.4)*510/s-move-108;
       stroke(ink,7,pole,0,pole,-140,pole+38,-140);
       stroke(ink,3,pole+34,-140,pole+34,-118);

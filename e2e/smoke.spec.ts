@@ -62,7 +62,7 @@ test('shared project links land in the forest at the requested project', async (
 
 test('experience milestones change the visible record', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('link', { name: 'Experience' }).click();
+  await page.getByRole('link', { name: 'Experience', exact:true }).click();
   for (const [org, role] of [['Sixlogics', 'Associate Software Engineer'], ['FAST NUCES', 'BS Computer Science'], ['RipeSeed', 'Software Engineer']]) {
     const button = page.getByRole('button', { name: org });
     await button.click();
@@ -121,4 +121,22 @@ test('forest sounds start muted and can be switched on and off', async ({ page }
   await expect(sound).toHaveAttribute('aria-pressed', 'true');
   await sound.click();
   await expect(sound).toHaveAttribute('aria-pressed', 'false');
+});
+
+test('skills switch between disciplines and load all technology icons', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', {name:'Skills', exact:true}).click();
+  const section = page.locator('#skills');
+  await expect(section.locator('h2')).toBeInViewport();
+  for (const [label, count] of [['AI & Agents',8], ['Frontend',14], ['Backend',15], ['Cloud',22]] as const) {
+    const button = section.getByRole('button', {name:label});
+    await button.click();
+    await expect(button).toHaveAttribute('aria-pressed','true');
+    const icons = section.locator('li img');
+    await expect(icons).toHaveCount(count);
+    await expect.poll(()=>icons.evaluateAll(images=>images.every(img=>(img as HTMLImageElement).naturalWidth>0))).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
+  }
+  await section.getByRole('link', {name:/Experience/}).click();
+  await expect(page.locator('#experience h2')).toBeInViewport();
 });
