@@ -38,7 +38,7 @@ function fir(seed: number) {
   return tree;
 }
 
-export function createTrail(canvas: HTMLCanvasElement) {
+export function createTrail(canvas: HTMLCanvasElement, end: number) {
   const ctx = canvas.getContext('2d')!;
   const trees = [fir(3),fir(7),fir(19)];
   const ink = '#100e22';
@@ -52,10 +52,9 @@ export function createTrail(canvas: HTMLCanvasElement) {
     width=canvas.width/scale;
     if (staticScene && time) draw(lastProgress,true);
   }
+  const cabinScene=canvas.closest("main")!.querySelector<HTMLElement>("#contact")!;
   const contact = canvas.closest("main")!.querySelector<HTMLElement>(".contact")!;
   let arrival=0, staticScene=false;
-  const cabinScene=contact.parentElement!;
-  const end=Array.from(canvas.closest('main')!.querySelectorAll('.scene')).indexOf(cabinScene);
   let lastProgress=-1, last=0, pace=0, phase=0, time=0;
   resize();
   const observer=new ResizeObserver(resize);

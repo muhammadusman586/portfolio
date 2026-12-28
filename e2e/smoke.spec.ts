@@ -33,7 +33,9 @@ test('home renders every stop with no errors or sideways scroll', async ({ page 
 
 test('the tour goes through six projects with only available links', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('link', { name: /Explore projects/ }).click();
+  await page.getByRole('link', { name: /Explore skills/ }).click();
+  await expect(page.locator('#skills h2')).toBeInViewport();
+  await page.locator('#skills .pager').click();
   const names = ['AI Teammates','Speakwise','ClarityHero','Dialpad → Quickbase','Roofing ops platform','Hirrd'];
   for (const [index, name] of names.entries()) {
     const project = page.locator('.project').nth(index);
@@ -99,7 +101,7 @@ test('the trail starts at the desk, crosses the bridge and ends at the cabin', a
   await page.goto('/');
   const canvas = page.locator('.trail');
   await expect(canvas).toHaveAttribute('data-action', 'typing');
-  await page.evaluate(() => scrollTo({ top: innerHeight * .2, behavior: 'instant' }));
+  await page.evaluate(() => scrollTo({ top: innerHeight * 1.2, behavior: 'instant' }));
   await expect(canvas).toHaveAttribute('data-action', 'packing');
   await page.evaluate(() => scrollTo({ top: innerHeight * 4, behavior: 'instant' }));
   await expect(canvas).toHaveAttribute('data-action', 'resting');
@@ -125,7 +127,7 @@ test('forest sounds start muted and can be switched on and off', async ({ page }
 
 test('skills switch between disciplines and load all technology icons', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('link', {name:'Skills', exact:true}).click();
+  await page.getByRole('navigation', {name:'Main'}).getByRole('link', {name:'Skills'}).click();
   const section = page.locator('#skills');
   await expect(section.locator('h2')).toBeInViewport();
   for (const [label, count] of [['AI & Agents',8], ['Frontend',14], ['Backend',15], ['Cloud',22]] as const) {
@@ -137,6 +139,6 @@ test('skills switch between disciplines and load all technology icons', async ({
     await expect.poll(()=>icons.evaluateAll(images=>images.every(img=>(img as HTMLImageElement).naturalWidth>0))).toBe(true);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
   }
-  await section.getByRole('link', {name:/Experience/}).click();
-  await expect(page.locator('#experience h2')).toBeInViewport();
+  await section.getByRole('link', {name:/Projects/}).click();
+  await expect(page.locator('.project h2').first()).toBeInViewport();
 });
