@@ -1,103 +1,128 @@
-import { useEffect, useState, type MouseEvent } from 'react';
-import Buddy from './components/Buddy';
-import CaseStudy from './components/CaseStudy';
+import { useEffect, useState } from 'react';
 import { GitHubIcon, LinkedInIcon, MailIcon, ResumeIcon } from './components/LinkIcons';
 import Presence from './components/Presence';
+import { Landscape } from './components/Landscape';
 import SpringyName from './components/SpringyName';
-import { Experience, Projects } from './components/Timeline';
-import { LINKS, PROJECTS, type Project } from './data';
-import { say } from './say';
+import Art from './components/Art';
+import { About, Experience } from './components/Timeline';
+import { useLivingPage } from './living';
+import { LINKS, PROJECTS } from './data';
 
-const HI = ['hi! hire usman?', 'he builds AI teammates', 'try dragging the M', 'ok bye 👋'];
+import { setSound, disposeSound } from './ambience';
 
-// Follows the system theme; the button overrides it for this visit only.
+function ForestSound() {
+  const [enabled, setEnabled] = useState(false);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => () => disposeSound(), []);
+  useEffect(() => {
+    const visibility = () => { if (enabled) void setSound(!document.hidden) };
+    document.addEventListener('visibilitychange', visibility);
+    return () => document.removeEventListener('visibilitychange', visibility);
+  }, [enabled]);
+  return <button className="sound meta" type="button" aria-label={failed ? 'Sound unavailable' : 'Forest sounds'}
+    aria-pressed={enabled} disabled={failed} onClick={async () => {
+      try { await setSound(!enabled); setEnabled(!enabled) }
+      catch { setFailed(true) }
+    }}>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M3 9h4l5-4v14l-5-4H3z"/>
+      <path d={enabled ? 'M16 8q4 4 0 8M19 5q7 7 0 14' : 'M16 10l5 5m0-5-5 5'}/>
+    </svg>
+    <span>{failed ? 'Unavailable' : enabled ? 'Sound on' : 'Sound off'}</span>
+  </button>;
+}
+
 function ThemeButton() {
-  const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'));
+  const [dark, setDark] = useState(true);
   useEffect(() => {
-    const os = matchMedia('(prefers-color-scheme: dark)');
-    const sync = () => setDark(os.matches);
-    os.addEventListener('change', sync);
-    return () => os.removeEventListener('change', sync);
-  }, []);
-  useEffect(() => {
-    document.documentElement.classList.toggle('dark', dark);
+    document.documentElement.classList.toggle('day', !dark);
   }, [dark]);
-  const toggle = () => setDark((d) => !d);
   return (
-    <button type="button" role="switch" aria-checked={dark} aria-label="Dark mode" onClick={toggle}>
+    <button type="button" role="switch" aria-checked={dark} aria-label="Dark mode" onClick={() => setDark(!dark)}>
       {dark ? 'Light mode' : 'Dark mode'}
     </button>
   );
 }
 
-export default function App() {
-  // Shared links like /#clarityhero open that case study.
-  const [open, setOpen] = useState<Project | null>(() => PROJECTS.find((p) => `#${p.id}` === location.hash) ?? null);
-  const show = (p: Project) => {
-    setOpen(p);
-    say('main', p.say);
-    history.replaceState(null, '', `#${p.id}`);
-  };
-  const close = () => {
-    setOpen(null);
-    history.replaceState(null, '', location.pathname + location.search);
-  };
-  const caseLink = (id: string) => ({
-    href: `#${id}`,
-    onClick: (e: MouseEvent) => {
-      e.preventDefault();
-      show(PROJECTS.find((p) => p.id === id)!);
-    },
-  });
-
+function SocialLinks() {
   return (
-    <main>
-      <header className="hero">
-        <SpringyName />
-        <Buddy id="main" className="hero-buddy" lines={HI} />
-        <p className="meta tagline">
-          Software & AI engineer · Agents · Full-stack products
-          <br />
-          RipeSeed, Lahore
-        </p>
+    <nav className="meta links" aria-label="Social and contact links">
+      <a href={`mailto:${LINKS.email}`}><MailIcon /><span>Email</span></a>
+      <a href={LINKS.github}><GitHubIcon /><span>GitHub</span></a>
+      <a href={LINKS.linkedin}><LinkedInIcon /><span>LinkedIn</span></a>
+      <a href={LINKS.resume}><ResumeIcon /><span>Résumé</span></a>
+    </nav>
+  );
+}
+
+function Projects() {
+  return (
+    <section id="projects" aria-label="Projects">
+      {PROJECTS.map((project, index) => (
+        <article className="scene project" id={project.id} key={project.id}>
+          <div className="spread">
+            <div className="preview"><div className="terminal meta" aria-hidden="true">Trail station / 0{index+1}<i /></div><Art art={project.art} title={project.title} /></div>
+            <div>
+              <p className="meta accent">{index < 2 ? 'Lakeside' : index < 5 ? 'Lantern bridge' : 'Pine trail'} · Stop 0{index + 1}</p>
+              <h2>{project.title}</h2>
+              <p>{project.caption}</p>
+              <div className="actions meta">
+                {project.links.map(link => (
+                  <a href={link.href} key={link.href} aria-label={`${project.title} ${link.label}`}>{link.label} ↗</a>
+                ))}
+              </div>
+            </div>
+          </div>
+          <nav aria-label={`${project.title} navigation`} className="pager meta">
+            <a href={index ? '#' + PROJECTS[index - 1].id : '#top'}>↑ {index ? 'Previous' : 'Home'}</a>
+            <a href={PROJECTS[index+1] ? '#' + PROJECTS[index+1].id : '#about'}>{PROJECTS[index+1] ? 'Next project' : 'About me'} ↓</a>
+          </nav>
+        </article>
+      ))}
+    </section>
+  );
+}
+
+export default function App() {
+  const root = useLivingPage();
+  const [lit, setLit] = useState(true);
+  return (
+    <main data-living ref={root} id="top">
+      <div className="dusk" aria-hidden="true"><Landscape /></div>
+      <ForestSound />
+      <header className="scene hero">
+        <nav aria-label="Main">
+          <a href="#projects">Projects</a>
+          <a href="#about">About</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div className="identity">
+          <p className="meta"><span className="dot" />Open to work</p>
+          <SpringyName />
+          <p>Software &amp; AI Engineer <span>·</span> Lahore, PK</p>
+          <SocialLinks />
+        </div>
+        <a className="explore meta" href="#projects">Explore projects · Follow the trail <span>↓</span></a>
       </header>
-
-      <p className="bio">
-        I build AI products that connect models to real tools and workflows: <a {...caseLink('ai-teammates')}>agents with their own computers</a>{' '}
-        and <a {...caseLink('clarityhero')}>AI briefing pipelines</a> that turn business data into decisions. At{' '}
-        <a href="https://ripeseed.io">RipeSeed</a>, I work across LLM pipelines, integrations and full-stack development
-        with TypeScript, Next.js and Node.js.
-      </p>
-
-      <nav className="meta links" aria-label="Links">
-        <a href={`mailto:${LINKS.email}`}>
-          <MailIcon />
-          Email
-        </a>
-        <a href={LINKS.github}>
-          <GitHubIcon />
-          GitHub
-        </a>
-        <a href={LINKS.linkedin}>
-          <LinkedInIcon />
-          LinkedIn
-        </a>
-        <a href={LINKS.resume}>
-          <ResumeIcon />
-          Résumé
-        </a>
-      </nav>
-
+      <Projects />
+      <About />
       <Experience />
-      <Projects onOpen={show} />
-      <Presence />
-
-      <footer className="meta">
-        <span>© {new Date().getFullYear()} Muhammad Usman</span>
-        <ThemeButton />
-      </footer>
-
-      <CaseStudy project={open} onClose={close} />
+      <section className="scene outro" id="contact" data-lit={lit}>
+        <button className="pager meta cabin-switch" aria-pressed={lit} onClick={() => setLit(!lit)}>
+          Cabin lights {lit ? 'on' : 'off'}
+        </button>
+        <div className="contact">
+          <h2><a href={`mailto:${LINKS.email}`}>Let’s talk.</a></h2>
+          <SocialLinks />
+          <Presence />
+          <footer className="meta">
+            <span>© {new Date().getFullYear()} Muhammad Usman</span>
+            <ThemeButton />
+            <a href="#top">Back to top ↑</a>
+          </footer>
+        </div>
+      </section>
     </main>
   );
 }

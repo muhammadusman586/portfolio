@@ -17,56 +17,108 @@ test('home renders every stop with no errors or sideways scroll', async ({ page 
   await page.goto('/');
   await expect(page).toHaveTitle('Muhammad Usman — Software & AI Engineer');
   await expect(page.getByRole('heading', { level: 1, name: 'Muhammad Usman' })).toBeVisible();
-  for (const name of ['AI Teammates', 'Speakwise', 'ClarityHero', 'Dialpad → Quickbase', 'Roofing ops platform', 'Hirrd', 'BS Computer Science, FAST NUCES'])
-    await expect(page.getByRole('heading', { level: 3, name })).toBeAttached();
-  for (const name of ['AI Teammates', 'Speakwise', 'Hirrd']) {
-    const shot = page.getByRole('img', { name: `Screenshot of ${name}` });
-    await shot.scrollIntoViewIfNeeded();
-    await expect.poll(() => shot.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBe(1280);
+  for (const name of ['Email', 'GitHub', 'LinkedIn', 'Résumé']) {
+    const link = page.locator('.hero').getByRole('link', { name, exact: true });
+    await expect(link).toBeInViewport();
+    const destination = await page.locator('.contact .links').getByRole('link', { name, exact: true }).getAttribute('href');
+    await expect(link).toHaveAttribute('href', destination!);
   }
+  await expect(page.locator('.project')).toHaveCount(6);
+  await expect(page.locator('.trail')).toHaveCount(1);
+  await expect(page.locator('dialog')).toHaveCount(0);
   await expect(page.getByText('No public pushes lately')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
   expect(errors).toEqual([]);
 });
 
-test('theme follows the system, live; the toggle lasts one visit', async ({ page }) => {
-  await page.emulateMedia({ colorScheme: 'dark' });
+test('the tour goes through six projects with only available links', async ({ page }) => {
   await page.goto('/');
-  const html = page.locator('html');
-  await expect(html).toHaveClass(/dark/);
-  await page.emulateMedia({ colorScheme: 'light' });
-  await expect(html).not.toHaveClass(/dark/);
-  await page.getByRole('switch', { name: 'Dark mode' }).click();
-  await expect(html).toHaveClass(/dark/);
-  await page.reload();
-  await expect(html).not.toHaveClass(/dark/);
+  await page.getByRole('link', { name: /Explore projects/ }).click();
+  const names = ['AI Teammates','Speakwise','ClarityHero','Dialpad → Quickbase','Roofing ops platform','Hirrd'];
+  for (const [index, name] of names.entries()) {
+    const project = page.locator('.project').nth(index);
+    await expect(project.locator('h2')).toBeInViewport();
+    await expect(project.locator('h2')).toHaveText(name);
+    const links = project.locator('.actions a');
+    if ([0,1,5].includes(index)) {
+      await expect(links).toHaveCount(2);
+      await expect(links.first()).toHaveAttribute('href', /^https:.*vercel.app/);
+      await expect(links.last()).toHaveAttribute('href', /^https:\/\/github.com\/muhammadusman586\//);
+      await expect.poll(() => project.locator('img').evaluate((el: HTMLImageElement) => el.naturalWidth)).toBe(1280);
+    } else {
+      await expect(links).toHaveCount(0);
+    }
+    await project.locator('.pager a').last().click();
+  }
+  await expect(page.locator('#about h2')).toBeInViewport();
+  await page.locator('#contact').scrollIntoViewIfNeeded();
+  await expect(page.locator('.trail')).toHaveAttribute('data-action', 'coding');
 });
 
-test('timeline card opens the case study; Esc closes it', async ({ page }) => {
-  await page.goto('/');
-  await page.getByRole('button', { name: /Illustration of Dialpad/ }).click();
-  const dialog = page.getByRole('dialog', { name: 'Dialpad → Quickbase' });
-  await expect(dialog).toBeVisible();
-  await expect(dialog.getByText('Field mapping between the two data models.')).toBeVisible();
-  await page.keyboard.press('Escape');
-  await expect(dialog).toBeHidden();
-});
-
-test('bio link opens its case study and Buddy comments', async ({ page }) => {
-  await page.goto('/');
-  await page.getByRole('link', { name: 'AI briefing pipelines' }).click();
-  await expect(page.getByRole('dialog', { name: 'ClarityHero' })).toBeVisible();
-  await page.getByRole('button', { name: 'Close' }).click();
-  await expect(page.getByRole('dialog')).toBeHidden();
-  await page.getByRole('button', { name: 'Say hi' }).click();
-  await expect(page.locator('.hero-buddy .bubble')).toHaveText('hi! hire usman?');
-});
-
-test('a #project link opens that case study and closing clears the hash', async ({ page }) => {
+test('shared project links land in the forest at the requested project', async ({ page }) => {
   await page.goto('/#clarityhero');
-  await expect(page.getByRole('dialog', { name: 'ClarityHero' })).toBeVisible();
-  await page.keyboard.press('Escape');
-  await expect(page.getByRole('dialog')).toBeHidden();
-  // The dialog's close event (which clears the hash) fires a task after it hides.
-  await expect.poll(() => page.evaluate(() => location.hash)).toBe('');
+  await expect(page.locator('#clarityhero h2')).toBeInViewport();
+});
+
+test('experience milestones change the visible record', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Experience' }).click();
+  for (const [org, role] of [['Sixlogics', 'Associate Software Engineer'], ['FAST NUCES', 'BS Computer Science'], ['RipeSeed', 'Software Engineer']]) {
+    const button = page.getByRole('button', { name: org });
+    await button.click();
+    await expect(button).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#experience h3')).toHaveText(role);
+  }
+});
+
+test('twilight is the default and the contact controls work', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Contact', exact: true }).click();
+  await expect(page.getByRole('link', { name: 'Let’s talk.' })).toBeInViewport();
+  const toggle = page.getByRole('switch');
+  await expect(toggle).toBeChecked();
+  await toggle.click();
+  await expect(page.locator('html')).toHaveClass(/day/);
+  await toggle.click();
+  await expect(toggle).toBeChecked();
+  await page.getByRole('link', { name: /Back to top/ }).click();
+  await expect(page.locator('h1')).toBeInViewport();
+});
+
+test('reduced motion keeps direct navigation available', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await expect(page.locator('.word').first()).toHaveCSS('animation-name','none');
+  await page.getByRole('link', { name: 'About', exact: true }).click();
+  await expect(page.locator('#about h2')).toBeInViewport();
+  await page.locator('#contact').scrollIntoViewIfNeeded();
+  await expect(page.locator('.trail')).toHaveAttribute('data-action', 'coding');
+});
+
+test('the trail starts at the desk, crosses the bridge and ends at the cabin', async ({ page }) => {
+  await page.goto('/');
+  const canvas = page.locator('.trail');
+  await expect(canvas).toHaveAttribute('data-action', 'typing');
+  await page.evaluate(() => scrollTo({ top: innerHeight * .2, behavior: 'instant' }));
+  await expect(canvas).toHaveAttribute('data-action', 'packing');
+  await page.evaluate(() => scrollTo({ top: innerHeight * 4, behavior: 'instant' }));
+  await expect(canvas).toHaveAttribute('data-action', 'resting');
+  await page.evaluate(() => document.querySelector('#contact')!.scrollIntoView({behavior:'instant'}));
+  await expect(canvas).toHaveAttribute('data-action', 'waving');
+  await expect(canvas).toHaveAttribute('data-action', 'entering');
+  await expect(canvas).toHaveAttribute('data-action', 'coding');
+  await expect(page.locator('.contact .links')).toHaveCSS('opacity', '1');
+  const lights = page.getByRole('button', { name: /Cabin lights/ });
+  await lights.click();
+  await expect(page.locator('#contact')).toHaveAttribute('data-lit', 'false');
+});
+
+test('forest sounds start muted and can be switched on and off', async ({ page }) => {
+  await page.goto('/');
+  const sound = page.getByRole('button', { name: 'Forest sounds' });
+  await expect(sound).toHaveAttribute('aria-pressed', 'false');
+  await sound.click();
+  await expect(sound).toHaveAttribute('aria-pressed', 'true');
+  await sound.click();
+  await expect(sound).toHaveAttribute('aria-pressed', 'false');
 });
