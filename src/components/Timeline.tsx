@@ -31,8 +31,8 @@ function Line({ id, title, stops }: { id: string; title: string; stops: Stop[] }
   }, [id, stops]);
 
   return (
-    <section className="section" aria-labelledby={`${id}-h`}>
-      <h2 className="meta muted" id={`${id}-h`}>
+    <section id="experience" className="section" aria-labelledby={`${id}-h`}>
+      <h2 id={`${id}-h`}>
         {title}
       </h2>
       <div className="line-wrap">
@@ -74,27 +74,6 @@ const roleStop = (r: Role): Stop => ({
   ),
 });
 
-const projectStop = (p: Project, onOpen: (p: Project) => void): Stop => ({
-  key: p.id,
-  say: p.say,
-  body: (
-    <>
-      <span className="meta muted">
-        {p.year} · {p.kind} · {p.where}
-      </span>
-      <h3>{p.title}</h3>
-      <p>{p.summary}</p>
-      <button type="button" className="proj" onClick={() => onOpen(p)}>
-        <Art art={p.art} title={p.title} />
-        <span className="meta cta">
-          <span>Read case study</span>
-          <span aria-hidden="true">↗</span>
-        </span>
-      </button>
-    </>
-  ),
-});
-
 const ROLE_STOPS = ROLES.map(roleStop);
 
 export function Experience() {
@@ -102,7 +81,22 @@ export function Experience() {
 }
 
 export function Projects({ onOpen }: { onOpen: (p: Project) => void }) {
-  // Stable list so the observer effect doesn't re-run on every render.
-  const [stops] = useState(() => PROJECTS.map((p) => projectStop(p, onOpen)));
-  return <Line id="walker-proj" title="Projects" stops={stops} />;
+  return (
+    <section id="projects" className="section">
+      <h2>Selected projects<sup className="meta">({String(PROJECTS.length).padStart(2, '0')})</sup></h2>
+      <div className="gallery">
+        {PROJECTS.map((p) => (
+          <article key={p.id} id={p.id} data-print>
+            <button type="button" className="proj" onClick={() => onOpen(p)} aria-describedby={p.id + '-title'}>
+              <Art art={p.art} title={p.title} />
+              <span className="read">Read case study ↗</span>
+            </button>
+            <span className="meta">{p.kind} · {p.where} · {p.year}</span>
+            <h3 id={p.id + '-title'}>{p.title}</h3>
+            <p>{p.caption}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
 }

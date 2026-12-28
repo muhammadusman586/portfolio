@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { mount } from '../kit';
 
 type Letter = { el: HTMLSpanElement; x: number; y: number; vx: number; vy: number; grab: { sx: number; sy: number } | null };
 
@@ -8,8 +9,9 @@ export default function SpringyName() {
   useEffect(() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const L: Letter[] = [...root.current!.querySelectorAll<HTMLSpanElement>('.l')].map((el) => ({ el, x: 0, y: 0, vx: 0, vy: 0, grab: null }));
-    let raf = 0;
+    let active = false;
     const step = () => {
+      if (!active) return;
       let moving = false;
       for (const l of L) {
         if (!l.grab) {
@@ -22,13 +24,13 @@ export default function SpringyName() {
         else l.x = l.y = 0;
         l.el.style.transform = `translate(${l.x}px, ${l.y}px) rotate(${l.x * 0.15}deg)`;
       }
-      raf = moving ? requestAnimationFrame(step) : 0;
+      active = moving;
     };
     const offs = L.map((l) => {
       const down = (e: PointerEvent) => {
         l.el.setPointerCapture(e.pointerId);
         l.grab = { sx: e.clientX - l.x, sy: e.clientY - l.y };
-        if (!raf) raf = requestAnimationFrame(step);
+        active = true;
       };
       const move = (e: PointerEvent) => {
         if (!l.grab) return;
@@ -51,8 +53,9 @@ export default function SpringyName() {
         l.el.removeEventListener('pointercancel', up);
       };
     });
+    const destroy = mount(root.current!.closest('main')!, { step });
     return () => {
-      cancelAnimationFrame(raf);
+      destroy();
       offs.forEach((off) => off());
     };
   }, []);
@@ -63,7 +66,7 @@ export default function SpringyName() {
       <span aria-hidden="true">
         {word('Muhammad')}
         <br />
-        {word('Usman')}
+        {word('Usman')}<i>.</i>
       </span>
     </h1>
   );

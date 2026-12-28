@@ -2,6 +2,7 @@ import { useEffect, useState, type MouseEvent } from 'react';
 import Buddy from './components/Buddy';
 import CaseStudy from './components/CaseStudy';
 import { GitHubIcon, LinkedInIcon, MailIcon, ResumeIcon } from './components/LinkIcons';
+import Desktop from './components/Desktop';
 import Presence from './components/Presence';
 import SpringyName from './components/SpringyName';
 import { Experience, Projects } from './components/Timeline';
@@ -25,7 +26,9 @@ function ThemeButton() {
   const toggle = () => setDark((d) => !d);
   return (
     <button type="button" role="switch" aria-checked={dark} aria-label="Dark mode" onClick={toggle}>
-      {dark ? 'Light mode' : 'Dark mode'}
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+        {dark ? <><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" /></> : <path d="M20.6 14A9 9 0 0 1 10 3.4 9 9 0 1 0 20.6 14Z" />}
+      </svg>
     </button>
   );
 }
@@ -51,50 +54,43 @@ export default function App() {
   });
 
   return (
-    <main>
+    <main data-living id="top">
+      <nav className="bar" aria-label="Main">
+        <a className="brand" href="#top" aria-label="Usman"><Buddy id="mark" /><span>Usman</span></a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a className="resume" href={LINKS.resume}><ResumeIcon />Résumé ↗</a>
+        <ThemeButton />
+      </nav>
       <header className="hero">
-        <SpringyName />
-        <Buddy id="main" className="hero-buddy" lines={HI} />
-        <p className="meta tagline">
-          Software & AI engineer · Agents · Full-stack products
-          <br />
-          RipeSeed, Lahore
-        </p>
+        <div data-keep>
+          <p className="meta availability"><span />Open to work</p>
+          <SpringyName />
+          <p className="tagline">Software &amp; AI Engineer</p>
+          <p className="bio">
+            I build <a {...caseLink('ai-teammates')}>agents with their own computers</a>,{' '}
+            <a {...caseLink('clarityhero')}>AI briefing pipelines</a> and full-stack products. Currently at{' '}
+            <a href="https://ripeseed.io">RipeSeed</a> in Lahore.
+          </p>
+          <nav className="links" aria-label="Links">
+            <a className="action" href={`mailto:${LINKS.email}`}><MailIcon />Get in touch</a>
+            <a href={LINKS.github} aria-label="GitHub"><GitHubIcon /><span>GitHub</span></a>
+            <a href={LINKS.linkedin} aria-label="LinkedIn"><LinkedInIcon /><span>LinkedIn</span></a>
+          </nav>
+        </div>
+        <Desktop lines={HI} />
       </header>
 
-      <p className="bio">
-        I build AI products that connect models to real tools and workflows: <a {...caseLink('ai-teammates')}>agents with their own computers</a>{' '}
-        and <a {...caseLink('clarityhero')}>AI briefing pipelines</a> that turn business data into decisions. At{' '}
-        <a href="https://ripeseed.io">RipeSeed</a>, I work across LLM pipelines, integrations and full-stack development
-        with TypeScript, Next.js and Node.js.
-      </p>
-
-      <nav className="meta links" aria-label="Links">
-        <a href={`mailto:${LINKS.email}`}>
-          <MailIcon />
-          Email
-        </a>
-        <a href={LINKS.github}>
-          <GitHubIcon />
-          GitHub
-        </a>
-        <a href={LINKS.linkedin}>
-          <LinkedInIcon />
-          LinkedIn
-        </a>
-        <a href={LINKS.resume}>
-          <ResumeIcon />
-          Résumé
-        </a>
-      </nav>
-
-      <Experience />
       <Projects onOpen={show} />
-      <Presence />
-
+      <Experience />
+      <section className="contact">
+        <h2>Let’s talk.<Buddy id="bye" /></h2>
+        <a className="action" href={`mailto:${LINKS.email}`}><MailIcon />Get in touch</a>
+        <Presence />
+      </section>
       <footer className="meta">
         <span>© {new Date().getFullYear()} Muhammad Usman</span>
-        <ThemeButton />
+        <a href="#top">Back to top ↑</a>
       </footer>
 
       <CaseStudy project={open} onClose={close} />

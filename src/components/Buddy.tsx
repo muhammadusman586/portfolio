@@ -43,7 +43,7 @@ export default function Buddy({ id, className = '', style, lines }: Props) {
       blinkT = window.setTimeout(blinkLoop, 2500 + Math.random() * 3000);
     };
     if (!still()) blinkT = window.setTimeout(blinkLoop, 1800);
-    addEventListener('pointermove', look);
+    if (!still()) addEventListener('pointermove', look);
     addEventListener(SAY, onSay);
     return () => {
       removeEventListener('pointermove', look);

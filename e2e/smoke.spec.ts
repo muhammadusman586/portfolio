@@ -70,3 +70,16 @@ test('a #project link opens that case study and closing clears the hash', async 
   // The dialog's close event (which clears the hash) fires a task after it hides.
   await expect.poll(() => page.evaluate(() => location.hash)).toBe('');
 });
+
+test('reduced motion keeps the desktop still and project navigation usable', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Say hi' }).press('Enter');
+  await expect(page.locator('.hero-buddy .bubble')).toBeVisible();
+  await expect(page.locator('.desk [data-tilt]')).toHaveCSS('transform', 'none');
+  await page.getByRole('link', { name: 'Projects', exact: true }).click();
+  await expect(page.locator('#projects h2')).toBeInViewport();
+  await expect(page.locator('.gallery article')).toHaveCount(6);
+  await page.locator('.proj').first().press('Enter');
+  await expect(page.getByRole('dialog', { name: 'AI Teammates' })).toBeVisible();
+});

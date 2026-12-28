@@ -14,6 +14,7 @@ export type Project = {
   where: string;
   year: number;
   art: ArtKey;
+  caption: string;
   summary: string;
   built: string[];
   stack: string[];
@@ -29,6 +30,7 @@ export const PROJECTS: Project[] = [
     where: 'Personal',
     year: 2026,
     art: 'teammates',
+    caption: 'Each agent gets a Linux desktop, runs tasks and hands work to other agents.',
     summary:
       'AI agents with their own computers. Each teammate has a persistent Linux workspace and tools to run commands, edit files, search the web and interact with apps. I built the agent workflows, durable background execution, teammate handoffs and live desktop view.',
     built: [
@@ -53,6 +55,7 @@ export const PROJECTS: Project[] = [
     where: 'Personal',
     year: 2026,
     art: 'speakwise',
+    caption: 'Practice an interview out loud, then replay the moments where you hesitated.',
     summary:
       'An AI voice coach for the conversations that get you hired. It plays the interviewer, client or examiner on a live call, then scores how you spoke and shows you what to fix. I built the voice agent, the API and the web app.',
     built: [
@@ -75,6 +78,7 @@ export const PROJECTS: Project[] = [
     where: 'RipeSeed',
     year: 2026,
     art: 'clarity',
+    caption: 'A morning briefing for founders that brings email, chat, sales and accounting together.',
     summary:
       'A daily AI briefing for founders, bringing together information from email, chat, CRM and accounting tools through read-only connections. I built the multi-step LLM pipeline, Gmail and Outlook integrations, and delivery across the web app, email and Slack.',
     built: [
@@ -93,6 +97,7 @@ export const PROJECTS: Project[] = [
     where: 'RipeSeed',
     year: 2026,
     art: 'dialpad',
+    caption: 'Calls and contacts sync to Quickbase so the team can skip manual entry.',
     summary:
       'The client’s team typed every call into Quickbase by hand. Now call and contact activity from Dialpad lands there automatically.',
     built: [
@@ -111,6 +116,7 @@ export const PROJECTS: Project[] = [
     where: 'RipeSeed',
     year: 2026,
     art: 'roofing',
+    caption: 'The Next.js frontend for a roofing company’s day-to-day operations.',
     summary: 'An operations platform for a roofing business. I own the Next.js frontend on top of the REST API.',
     built: [
       'Lead management end to end: capture, filterable listing, detail view and status updates.',
@@ -127,6 +133,7 @@ export const PROJECTS: Project[] = [
     where: 'Personal',
     year: 2025,
     art: 'hirrd',
+    caption: 'Candidates can save jobs and apply. Recruiters can publish openings.',
     summary:
       'A full-stack job portal with separate candidate and recruiter roles: onboarding, posting jobs, applying and saving jobs.',
     built: [
